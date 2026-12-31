@@ -681,7 +681,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: clamp(10px, 2.5vw, 20px);
       background: rgba(7, 8, 24, 0.76);
       backdrop-filter: blur(9px);
       -webkit-backdrop-filter: blur(9px);
@@ -699,8 +699,8 @@
 
     .modal-card {
       position: relative;
-      width: min(100%, 570px);
-      max-height: min(85vh, 780px);
+      width: min(100%, 520px);
+      max-height: min(88vh, 780px);
       overflow: auto;
       overscroll-behavior: contain;
       border: 1px solid rgba(255, 231, 183, 0.19);
@@ -766,7 +766,7 @@
     }
 
     .modal-body {
-      padding: 26px clamp(19px, 5vw, 34px) 32px;
+      padding: 24px clamp(18px, 4vw, 30px) 28px;
     }
 
     .modal-title {
@@ -810,8 +810,11 @@
 
     .media-frame {
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      min-height: 160px;
+      min-height: 0;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 15px;
@@ -821,14 +824,16 @@
     .media-frame img {
       display: block;
       width: 100%;
-      max-height: 380px;
-      min-height: 160px;
-      object-fit: cover;
+      height: auto;
+      max-height: min(52vh, 420px);
+      min-height: 0;
+      object-fit: contain;
     }
 
     .media-placeholder {
-      min-height: 190px;
-      padding: 24px;
+      width: 100%;
+      min-height: 150px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -855,12 +860,14 @@
     .video-frame video {
       display: block;
       width: 100%;
-      max-height: 360px;
+      height: auto;
+      max-height: min(52vh, 420px);
+      object-fit: contain;
       background: #0a0c1b;
     }
 
     .video-frame .media-placeholder {
-      min-height: 230px;
+      min-height: 150px;
     }
 
     .gallery-grid {
@@ -874,12 +881,14 @@
     }
 
     .gallery-grid .media-frame:not(:first-child) {
-      min-height: 120px;
+      min-height: 0;
     }
 
     .gallery-grid .media-frame:not(:first-child) img {
-      min-height: 120px;
-      height: 150px;
+      width: 100%;
+      height: 125px;
+      min-height: 0;
+      object-fit: cover;
     }
 
     .ticket {
@@ -1177,22 +1186,56 @@
       }
 
       .modal-overlay {
-        padding: 9px;
+        padding: 10px;
         align-items: center;
       }
 
       .modal-card {
-        width: 100%;
-        max-height: 92dvh;
+        width: min(94vw, 440px);
+        max-height: calc(100dvh - 20px);
         border-radius: 20px;
       }
 
       .modal-header {
-        padding: 14px 17px;
+        padding: 12px 15px;
       }
 
       .modal-body {
-        padding: 22px 18px 26px;
+        padding: 18px 16px 22px;
+      }
+
+      .modal-title {
+        margin-bottom: 12px;
+        font-size: clamp(22px, 6vw, 28px);
+      }
+
+      .modal-text {
+        font-size: 13px;
+        line-height: 1.75;
+      }
+
+      .modal-caption {
+        margin-top: 11px;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .modal-divider {
+        margin: 15px auto;
+      }
+
+      .media-frame img {
+        max-height: 42dvh;
+      }
+
+      .video-frame video {
+        max-height: 42dvh;
+      }
+
+      .media-placeholder,
+      .video-frame .media-placeholder {
+        min-height: 125px;
+        padding: 16px;
       }
 
       .bottom-note {
@@ -1205,6 +1248,36 @@
     }
 
     @media (max-width: 350px) {
+      .modal-overlay {
+        padding: 7px;
+      }
+
+      .modal-card {
+        width: calc(100vw - 14px);
+        max-height: calc(100dvh - 14px);
+      }
+
+      .modal-header {
+        padding: 10px 12px;
+      }
+
+      .modal-body {
+        padding: 15px 13px 19px;
+      }
+
+      .modal-title {
+        font-size: 21px;
+      }
+
+      .modal-text {
+        font-size: 12px;
+      }
+
+      .media-frame img,
+      .video-frame video {
+        max-height: 38dvh;
+      }
+
       .tree-scene {
         height: 390px;
       }
